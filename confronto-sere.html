@@ -1,0 +1,112 @@
+<!-- Creato il: 2026-12-12 08:25 -->
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paullese: confronto delle sere, 3–11 dicembre 2026</title>
+<meta name="description" content="Tempo totale di percorrenza dei 14 tratti della SS415 Paullese, direzione San Donato → Crema, nelle sere del 3, 4, 7, 8, 10 e 11 dicembre 2026.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Paullese: sei sere a confronto">
+<meta property="og:description" content="Da 29 minuti a strada libera a oltre 54 nelle sere peggiori: il percorso di ritorno, ora per ora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fa;--ink:#14202b;--ink2:#566370;--line:#dde3ea;--card:#ffffff;--grid:#e7ebf0;--axis:#b9c2cc;--gray:#9aa4af}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--ink:#e8edf2;--ink2:#9aa7b3;--line:#27313b;--card:#171f27;--grid:#26303a;--axis:#46525e;--gray:#6b7783}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:26px;line-height:1.25;font-weight:500;margin:0 0 8px}
+h2{font-size:19px;font-weight:500;margin:0 0 4px}
+p{margin:0}
+a{color:inherit}
+.lead{color:var(--ink2);max-width:62ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 16px 14px;margin-top:22px}
+.take{color:var(--ink2);margin-bottom:12px;max-width:66ch}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px;font-size:13px;color:var(--ink2)}
+.lg button{all:unset;display:flex;align-items:center;gap:5px;cursor:pointer;padding:2px 0;transition:opacity .15s}
+.lg button:focus-visible{outline:2px solid #257de0;outline-offset:2px;border-radius:3px}
+.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.box{position:relative;height:380px}
+.hint{font-size:13px;color:var(--ink2);margin-top:8px}
+footer{margin-top:22px;font-size:13px;color:var(--ink2);max-width:70ch}
+footer p+p{margin-top:8px}
+@media (max-width:520px){.box{height:340px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Paullese, sera: sei giorni a confronto</h1>
+<p class="lead">Tempo totale dei 14 tratti della SS415, direzione San Donato → Crema, dalle 16:30 alle 19:20. Passa il mouse o tocca il grafico per leggere i minuti di ogni giorno in quell'orario.</p>
+
+<section>
+<h2>Tempo totale del percorso</h2>
+<p class="take">Giovedì 3 è la sera più lunga: resta sopra i 51 minuti dalle 17:30 alle 18:30, con un picco di 54 alle 18:00. Venerdì 4 tocca 54 minuti alle 17:20 e poi scende di colpo (48 alle 18:10, 40 alle 18:20). Venerdì 11 è più leggero, con un massimo di 47 minuti alle 17:30. A strada libera il percorso richiede circa 29 minuti.</p>
+<div class="lg" id="lg"></div>
+<div class="box"><canvas id="c" role="img" aria-label="Minuti totali del percorso della sera, dalle 16:30 alle 19:20, per le sere del 3, 4, 7, 8, 10 e 11 dicembre. I picchi sono 54 minuti il 3 e il 4, 52 il 10 e 47 l'11."></canvas></div>
+<p class="hint">Rilevazioni ogni 10 minuti. Tocca una voce della legenda per evidenziare il giorno.</p>
+</section>
+
+<section>
+<h2>Dove si è perso tempo oggi</h2>
+<p class="take">Venerdì 11 il tratto che cambia di più è Silos → Rondò TEEM: oscilla tra 3,1 e 11,6 minuti, con il picco alle 17:30, contro circa 2,1 a strada libera. Segue San Donato → Bugliano, fino a 6,5 minuti alle 16:50.</p>
+</section>
+
+<footer>
+<p>I tempi sono stime di traffico, non velocità misurate sulla strada. Il confronto a strada libera usa la mediana dei tempi dell'8 dicembre (festa), tratteggiata nel grafico. Sono mostrati gli stessi giorni della pagina del mattino. L'11 dicembre la rilevazione delle 19:10 è stata fatta alle 19:09. Sei sere sono un campione piccolo e non indicano una tendenza stabile.</p>
+<p>Progetto Paullese Monitor. <a href="index.html">Tratto per tratto, 10 dicembre</a> · <a href="confronto-mattine.html">Confronto mattine</a></p>
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var ORE=["16:30","16:40","16:50","17:00","17:10","17:20","17:30","17:40","17:50","18:00","18:10","18:20","18:30","18:40","18:50","19:00","19:10","19:20"];
+var G=[
+["Gio 3 dic",[41.6,41.8,43.6,48.4,47.8,49.9,51.7,53.5,53.5,54.3,53.4,51.5,51.7,48.6,43.2,42.3,41.3,39.9]],
+["Ven 4 dic",[45.6,46.7,49.0,50.8,51.4,54.1,49.7,50.7,48.1,47.2,48.0,40.2,38.9,36.4,34.7,33.5,33.8,33.0]],
+["Lun 7 dic",[31.5,34.7,36.0,35.1,36.0,34.6,32.9,31.7,31.4,30.9,30.7,30.2,30.2,29.6,29.5,29.3,29.2,29.1]],
+["Mar 8 dic (festa)",[28.8,29.0,29.1,29.2,29.3,29.3,29.3,29.2,29.1,29.0,29.4,29.2,29.0,29.0,29.0,28.8,28.9,28.9]],
+["Gio 10 dic",[40.1,42.1,46.4,49.9,51.8,51.0,51.4,45.5,46.3,44.5,46.0,44.1,41.6,37.3,36.2,34.0,32.7,31.3]],
+["Ven 11 dic",[41.1,41.5,43.8,44.6,46.7,46.8,47.3,44.5,44.8,43.2,43.4,40.3,38.1,37.1,34.4,34.4,34.0,31.9]]];
+
+var dark=matchMedia('(prefers-color-scheme: dark)').matches;
+var css=getComputedStyle(document.documentElement);
+var GRAY=css.getPropertyValue('--gray').trim(),GRID=css.getPropertyValue('--grid').trim(),AX=css.getPropertyValue('--axis').trim(),TX=css.getPropertyValue('--ink2').trim();
+var PAL=dark?['#e76624','#d28e05','#00a888',GRAY,'#e24d8b','#338ced']:['#f47230','#f2a600','#00b894',GRAY,'#ee7fac','#257de0'];
+var DASH=[[],[],[],[6,4],[],[]];
+var W=[2,2,2,1.6,2.4,3.2];
+
+var ds=G.map(function(g,i){return{label:g[0],data:g[1],borderColor:PAL[i],backgroundColor:PAL[i],borderWidth:W[i],borderDash:DASH[i],pointRadius:0,pointHoverRadius:5,pointHitRadius:12,tension:0.25}});
+var ch=new Chart(document.getElementById('c'),{type:'line',data:{labels:ORE,datasets:ds},options:{
+ responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+ plugins:{legend:{display:false},tooltip:{itemSort:function(a,b){return b.parsed.y-a.parsed.y},callbacks:{title:function(c){return 'Ore '+c[0].label},label:function(c){return c.dataset.label+': '+c.parsed.y.toFixed(1).replace('.',',')+' min'}}}},
+ scales:{
+  x:{title:{display:true,text:'Slot orario',color:TX},grid:{display:false},border:{color:AX},ticks:{color:TX,maxRotation:0,autoSkipPadding:12,font:{size:11}}},
+  y:{min:25,title:{display:true,text:'Minuti',color:TX},grid:{color:GRID},border:{color:AX},ticks:{color:TX,font:{size:11}}}
+ }}});
+
+var sel=null,btns=[];
+function paint(){
+ ch.data.datasets.forEach(function(d,j){
+  var on=sel===null||sel===j;
+  d.borderColor=on?PAL[j]:PAL[j]+'30';
+  d.borderWidth=(sel===j)?4:W[j];
+ });
+ btns.forEach(function(b,j){b.style.opacity=(sel===null||sel===j)?1:0.4;b.setAttribute('aria-pressed',sel===j)});
+ ch.update('none');
+}
+var lg=document.getElementById('lg');
+G.forEach(function(g,i){
+ var b=document.createElement('button');b.type='button';
+ b.innerHTML='<i style="background:'+PAL[i]+'"></i>'+g[0];
+ b.addEventListener('click',function(){sel=(sel===i)?null:i;paint()});
+ b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches){var k=sel;sel=i;paint();sel=k}});
+ b.addEventListener('mouseleave',function(){paint()});
+ btns.push(b);lg.appendChild(b);
+});
+</script>
+</body>
+</html>
