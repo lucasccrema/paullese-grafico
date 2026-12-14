@@ -1,4 +1,4 @@
-<!-- Creato il: 2026-12-14 20:47 | Modificato il: 2026-12-14 21:01 -->
+<!-- Creato il: 2026-12-14 20:47 | Modificato il: 2026-12-14 21:08 -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -72,12 +72,13 @@ footer{color:var(--muted);font-size:.88rem;margin-top:30px}
 
   <section>
     <h2>Tratta per tratta, sera</h2>
-    <p>Tempo di oggi per ciascuna tratta: massimo e media della fascia, contro il tempo a strada libera.</p>
+    <p>Tempo di oggi per ciascuna tratta: massimo e media della fascia, contro il tempo a strada libera. Per la tratta 1 sono escluse due rilevazioni (18:40 e 19:10) calcolate su un percorso più lungo.</p>
     <div class="chart tall"><canvas id="t-sera"></canvas></div>
   </section>
 
   <footer>
     Media di riferimento: feriali 3, 4, 9, 10 e 11 dicembre per la sera; 3, 4, 10 e 11 dicembre per la mattina (il mattino del 9 dicembre non è stato rilevato). Il 7 e l'8 dicembre sono esclusi perché non rappresentano un giorno feriale ordinario.<br>
+Nel grafico a linee della sera i tempi totali delle 18:40 e delle 19:10 includono due rilevazioni della tratta 1 calcolate su un percorso alternativo (2,66 km invece di 2,03 km), di poco più lunghe delle altre.<br>
     Progetto Paullese Monitor
   </footer>
 </main>
@@ -100,8 +101,8 @@ const D = {
     rif:    [2483,2593,2732,2890,2961,3059,2998,2891,2907,2837,2828,2627,2545,2369,2225,2175,2166,2057],
     base: 1739,
     segBase:  [160,138,114,124,120,126,53,95,101,242,125,139,108,94],
-    segMax:   [395,153,121,191,224,533,174,121,147,256,131,149,238,132],
-    segMedia: [329,145,117,138,150,359,133,109,122,249,129,144,139,107],
+    segMax:   [388,153,121,191,224,533,174,121,147,256,131,149,238,132],
+    segMedia: [323,145,117,138,150,359,133,109,122,249,129,144,139,107],
     segNomi: ["Parcheggio San Donato → Bugliano","Bugliano → Zeloforamagno","Zeloforamagno → Pantigliate","Pantigliate → Caleppio","Caleppio → Silos","Silos → Rondò TEEM Paullo","Rondò TEEM Paullo → Semaforo Zelo BP","Semaforo Zelo BP → Confluenza Quartieri","Confluenza Quartieri → Ingresso Spino","Ingresso Spino → Uscita Dovera","Uscita Dovera → Uscita Vaiano","Uscita Vaiano → Uscita Bagnolo","Uscita Bagnolo → Mezzo Via Milano","Mezzo Via Milano → Rondò Coop"]
   }
 };
