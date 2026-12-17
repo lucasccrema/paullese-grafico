@@ -1,0 +1,180 @@
+<!-- Creato il: 2026-12-17 20:36 -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giornata del 17 dicembre 2026 – Paullese Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f6f7f9; --panel:#ffffff; --text:#1b2430; --muted:#5d6877; --line:#dde2e9;
+  --oggi:#c2410c; --rif:#2563eb; --base:#6b7280; --massimo:#9a3412;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141a; --panel:#181e27; --text:#e7ebf1; --muted:#9aa5b4; --line:#2a3340;
+    --oggi:#fb923c; --rif:#60a5fa; --base:#9ca3af; --massimo:#fdba74;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 56px}
+a{color:var(--rif)}
+h1{font-size:1.7rem;font-weight:600;margin:6px 0 4px}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:26px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kpi b{display:block;font-size:1.5rem;font-weight:600}
+.kpi span{color:var(--muted);font-size:.9rem}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px;margin-bottom:20px}
+section p{color:var(--muted);font-size:.92rem;margin:0 0 12px;max-width:75ch}
+.chart{position:relative;height:340px}
+.chart.tall{height:560px}
+footer{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (max-width:600px){ .chart{height:300px} .chart.tall{height:600px} }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Tutti i grafici</a></p>
+  <h1>Giovedì 17 dicembre 2026</h1>
+  <p class="sub">Tempo di percorrenza dell'intero tratto, rilevato ogni 10–15 minuti, confrontato con il tempo a strada libera (8 dicembre) e con la media dei giorni feriali di riferimento. Sono stime di traffico, non conteggi di veicoli.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>54,2 min</b><span>Picco mattina alle 07:30 (Crema → San Donato). A strada libera: 29,1 min.</span></div>
+    <div class="kpi"><b>52,0 min</b><span>Picco sera alle 16:30 (San Donato → Crema). A strada libera: 29,0 min.</span></div>
+    <div class="kpi"><b>12,5 min</b><span>Massimo sera sulla tratta Silos → Rondò TEEM, contro 2,1 min a strada libera. Al mattino la più lenta è Spino → Zelo, con 12,0 min.</span></div>
+  </div>
+
+  <section>
+    <h2>Mattina, Crema → San Donato</h2>
+    <p>Tempo totale delle 14 tratte, dalle 06:30 alle 09:30. Alle 06:30 il tempo è già superiore del 65% alla baseline e alle 09:30 lo è ancora del 26%: inizio e fine della congestione potrebbero cadere fuori dalla finestra di rilevazione.</p>
+    <div class="chart"><canvas id="c-mattina"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Sera, San Donato → Crema</h2>
+    <p>Tempo totale delle 14 tratte, dalle 16:30 alle 19:20. Alle 16:30 il tempo è già superiore dell’80% alla baseline: l'inizio della congestione potrebbe cadere prima della prima rilevazione.</p>
+    <div class="chart"><canvas id="c-sera"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Tratta per tratta, mattina</h2>
+    <p>Tempo di oggi per ciascuna tratta: massimo e media della fascia, contro il tempo a strada libera.</p>
+    <div class="chart tall"><canvas id="t-mattina"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Tratta per tratta, sera</h2>
+    <p>Tempo di oggi per ciascuna tratta: massimo e media della fascia, contro il tempo a strada libera.</p>
+    <div class="chart tall"><canvas id="t-sera"></canvas></div>
+  </section>
+
+  <footer>
+    Media di riferimento: feriali 3, 4, 9, 10 e 11 dicembre per la sera; 3, 4, 10 e 11 dicembre per la mattina (il mattino del 9 dicembre non è stato rilevato). Il 7 e l'8 dicembre sono esclusi perché non rappresentano un giorno feriale ordinario.<br>
+    Progetto Paullese Monitor
+  </footer>
+</main>
+
+<script>
+const D = {
+  mattina: {
+    labels: ["06:30","06:45","07:00","07:15","07:30","07:45","08:00","08:15","08:30","08:45","09:00","09:15","09:30"],
+    oggi:   [2880,2921,2963,3156,3250,3026,2764,2727,2681,2744,2440,2357,2196],
+    rif:    [3028,3265,3317,3451,3384,3239,2953,2799,2699,2602,2450,2361,2289],
+    base: 1744,
+    segBase:  [76,89,41,165,123,229,164,34,153,143,171,103,72,181],
+    segMax:   [89,137,67,178,129,511,720,159,316,176,263,560,239,215],
+    segMedia:   [85,111,52,172,125,320,550,98,252,168,200,302,147,196],
+    segNomi: ["Canne d'organo → Ipercoop","Ipercoop → Mezzo","Mezzo → Bagnolo","Bagnolo → Vaiano","Vaiano → Dovera","Dovera → Spino","Spino → Zelo","Zelo → TEEM","TEEM → Silos","Silos → Pantigliate","Pantigliate → Peschiera","Peschiera → via Gela","via Gela → via Moro","via Moro → ATM"]
+  },
+  sera: {
+    labels: ["16:30","16:40","16:50","17:00","17:10","17:20","17:30","17:40","17:50","18:00","18:10","18:20","18:30","18:40","18:50","19:00","19:10","19:20"],
+    oggi:   [3122,2835,2799,2975,2892,2956,2992,3027,2963,3052,3014,2817,2659,2554,2397,2209,2176,2193],
+    rif:   [2483,2593,2732,2890,2961,3059,2998,2891,2907,2837,2828,2627,2545,2369,2225,2175,2140,2057],
+    base: 1739,
+    segBase:  [160,138,114,124,120,126,53,95,101,242,125,139,108,94],
+    segMax:   [555,188,129,182,201,750,187,190,162,264,137,154,291,134],
+    segMedia:   [468,164,123,145,158,492,147,143,136,257,130,145,140,108],
+    segNomi: ["Parcheggio San Donato → Bugliano","Bugliano → Zeloforamagno","Zeloforamagno → Pantigliate","Pantigliate → Caleppio","Caleppio → Silos","Silos → Rondò TEEM Paullo","Rondò TEEM Paullo → Semaforo Zelo BP","Semaforo Zelo BP → Confluenza Quartieri","Confluenza Quartieri → Ingresso Spino","Ingresso Spino → Uscita Dovera","Uscita Dovera → Uscita Vaiano","Uscita Vaiano → Uscita Bagnolo","Uscita Bagnolo → Mezzo Via Milano","Mezzo Via Milano → Rondò Coop"]
+  }
+};
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const min = s => Math.round(s / 6) / 10;           // secondi → minuti, 1 decimale
+const fmt = v => String(v).replace(".", ",") + " min";
+let charts = [];
+
+function totale(id, d){
+  return new Chart(document.getElementById(id), {
+    type: "line",
+    data: {
+      labels: d.labels,
+      datasets: [
+        { label: "17 dicembre", data: d.oggi.map(min), borderColor: css("--oggi"), backgroundColor: css("--oggi"), borderWidth: 3, pointRadius: 3, tension: .25 },
+        { label: "Media feriali di riferimento", data: d.rif.map(min), borderColor: css("--rif"), backgroundColor: css("--rif"), borderWidth: 2, pointRadius: 0, tension: .25 },
+        { label: "Strada libera (8 dicembre)", data: d.labels.map(() => min(d.base)), borderColor: css("--base"), borderWidth: 2, borderDash: [6,5], pointRadius: 0 }
+      ]
+    },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: css("--text"), font: { family: "IBM Plex Sans" } } },
+        tooltip: { callbacks: { label: c => c.dataset.label + ": " + fmt(c.parsed.y) } }
+      },
+      scales: {
+        x: { ticks: { color: css("--muted") }, grid: { color: css("--line") } },
+        y: { beginAtZero: false, suggestedMin: 25, title: { display: true, text: "minuti", color: css("--muted") },
+             ticks: { color: css("--muted") }, grid: { color: css("--line") } }
+      }
+    }
+  });
+}
+
+function tratte(id, d){
+  const labels = d.segBase.map((_, i) => d.segNomi ? (i+1) + " · " + d.segNomi[i] : "Tratta " + (i+1));
+  return new Chart(document.getElementById(id), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        { label: "Strada libera", data: d.segBase.map(min), backgroundColor: css("--base") },
+        { label: "Media di oggi", data: d.segMedia.map(min), backgroundColor: css("--oggi") },
+        { label: "Massimo di oggi", data: d.segMax.map(min), backgroundColor: css("--massimo"), borderColor: css("--oggi"), borderWidth: 1 }
+      ]
+    },
+    options: {
+      indexAxis: "y",
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: css("--text"), font: { family: "IBM Plex Sans" } } },
+        tooltip: { callbacks: { label: c => c.dataset.label + ": " + fmt(c.parsed.x) } }
+      },
+      scales: {
+        x: { title: { display: true, text: "minuti", color: css("--muted") }, ticks: { color: css("--muted") }, grid: { color: css("--line") } },
+        y: { ticks: { color: css("--text"), font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function draw(){
+  charts.forEach(c => c.destroy());
+  Chart.defaults.font.family = "IBM Plex Sans";
+  charts = [
+    totale("c-mattina", D.mattina), totale("c-sera", D.sera),
+    tratte("t-mattina", D.mattina), tratte("t-sera", D.sera)
+  ];
+}
+draw();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+</script>
+</body>
+</html>
