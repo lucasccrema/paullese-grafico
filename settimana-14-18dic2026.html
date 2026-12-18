@@ -1,0 +1,214 @@
+<!-- Creato il: 2026-12-18 23:49 -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settimana dal 14 al 18 dicembre 2026 – Paullese Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f6f7f9; --panel:#ffffff; --text:#1b2430; --muted:#5d6877; --line:#dde2e9;
+  --oggi:#c2410c; --rif:#2563eb; --base:#6b7280; --massimo:#9a3412;
+  --d14:#6b7280; --d15:#2563eb; --d16:#059669; --d17:#b45309; --d18:#c2410c;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141a; --panel:#181e27; --text:#e7ebf1; --muted:#9aa5b4; --line:#2a3340;
+    --oggi:#fb923c; --rif:#60a5fa; --base:#9ca3af; --massimo:#fdba74;
+    --d14:#9ca3af; --d15:#60a5fa; --d16:#34d399; --d17:#fbbf24; --d18:#fb923c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 56px}
+a{color:var(--rif)}
+h1{font-size:1.7rem;font-weight:600;margin:6px 0 4px}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:26px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kpi b{display:block;font-size:1.5rem;font-weight:600}
+.kpi span{color:var(--muted);font-size:.9rem}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px;margin-bottom:20px}
+section p{color:var(--muted);font-size:.92rem;margin:0 0 12px;max-width:75ch}
+.chart{position:relative;height:340px}
+.chart.tall{height:560px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+footer{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (max-width:600px){ .chart{height:300px} .chart.tall{height:600px} }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Tutti i grafici</a></p>
+  <h1>Settimana dal 14 al 18 dicembre 2026</h1>
+  <p class="sub">Tempo di percorrenza dell'intero tratto nei cinque giorni feriali, confrontato con il tempo a strada libera (8 dicembre). Ogni curva è un giorno. Sono stime di traffico, non conteggi di veicoli.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>63,8 min</b><span>Picco mattina della settimana: lunedì 14 alle 07:15 (Crema → San Donato). A strada libera: 29,1 min.</span></div>
+    <div class="kpi"><b>52,0 min</b><span>Picco sera della settimana: giovedì 17 alle 16:30 (San Donato → Crema). A strada libera: 29,0 min.</span></div>
+    <div class="kpi"><b>15,3 min</b><span>Massimo singolo del mattino, sulla tratta Dovera → Spino (a strada libera 3,8 min). La sera il massimo è Silos → Rondò TEEM, con 13,9 min contro 2,1.</span></div>
+  </div>
+
+  <section>
+    <h2>Riepilogo giorno per giorno</h2>
+    <p>Picco e media del tempo totale nella finestra di rilevazione; tra parentesi lo scostamento medio dalla strada libera.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Giorno</th><th>Mattina: picco</th><th>Mattina: media</th><th>Sera: picco</th><th>Sera: media</th></tr></thead>
+      <tbody>
+        <tr><td>Lun 14</td><td>63,8 min (07:15)</td><td>48,0 min (+65%)</td><td>43,1 min (16:50)</td><td>39,5 min (+36%)</td></tr>
+        <tr><td>Mar 15</td><td>58,7 min (07:15)</td><td>47,7 min (+64%)</td><td>49,4 min (17:50)</td><td>42,1 min (+45%)</td></tr>
+        <tr><td>Mer 16</td><td>58,1 min (07:15)</td><td>47,2 min (+62%)</td><td>50,0 min (17:20)</td><td>42,6 min (+47%)</td></tr>
+        <tr><td>Gio 17</td><td>54,2 min (07:30)</td><td>46,3 min (+59%)</td><td>52,0 min (16:30)</td><td>46,0 min (+59%)</td></tr>
+        <tr><td>Ven 18</td><td>49,0 min (07:15)</td><td>42,9 min (+48%)</td><td>49,2 min (17:00)</td><td>38,6 min (+33%)</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mattina, Crema → San Donato</h2>
+    <p>Tempo totale delle 14 tratte, dalle 06:30 alle 09:30. Il picco è quasi sempre alle 07:15 e si abbassa di giorno in giorno, da lunedì a venerdì. Alle 06:30 il tempo è già sopra la baseline in tutti i giorni: l'inizio della congestione cade prima della finestra.</p>
+    <div class="chart"><canvas id="c-mattina"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Sera, San Donato → Crema</h2>
+    <p>Tempo totale delle 14 tratte, dalle 16:30 alle 19:20. Giovedì è il giorno più lento; venerdì, dopo le 17:30, scende più in fretta degli altri e alle 19:20 chiude a un livello vicino alla baseline. Anche qui l'inizio della congestione può cadere prima delle 16:30.</p>
+    <div class="chart"><canvas id="c-sera"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Tratta per tratta, mattina</h2>
+    <p>Media e massimo della settimana per ciascuna tratta, contro il tempo a strada libera.</p>
+    <div class="chart tall"><canvas id="t-mattina"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Tratta per tratta, sera</h2>
+    <p>Media e massimo della settimana per ciascuna tratta, contro il tempo a strada libera. Sulla prima tratta alcune rilevazioni hanno seguito un percorso alternativo, più lungo (2663 m invece di 2027 m): la sua media è quindi più alta del normale.</p>
+    <div class="chart tall"><canvas id="t-sera"></canvas></div>
+  </section>
+
+  <footer>
+    Giorni considerati: lunedì 14, martedì 15, mercoledì 16, giovedì 17 e venerdì 18 dicembre. Il confronto tra giorni dice come è andata, non perché: incidenti, scioperi o lavori non sono considerati.<br>
+    Progetto Paullese Monitor
+  </footer>
+</main>
+
+<script>
+const GIORNI = [["14","Lun 14","--d14"],["15","Mar 15","--d15"],["16","Mer 16","--d16"],["17","Gio 17","--d17"],["18","Ven 18","--d18"]];
+const D = {
+  mattina: {
+    labels: ["06:30","06:45","07:00","07:15","07:30","07:45","08:00","08:15","08:30","08:45","09:00","09:15","09:30"],
+    giorni: {
+      "14":[2956,3657,3395,3827,3384,3139,2835,2652,2597,2462,2213,2187,2095],
+      "15":[2770,3166,3239,3524,3333,3198,2957,2844,2739,2594,2334,2280,2184],
+      "16":[2792,3168,3228,3485,3360,3148,2829,2811,2726,2583,2252,2237,2199],
+      "17":[2880,2921,2963,3156,3250,3026,2764,2727,2681,2744,2440,2357,2196],
+      "18":[2593,2894,2820,2940,2796,2750,2520,2446,2402,2405,2345,2246,2298]
+    },
+    base: 1744,
+    segBase:  [76,89,41,165,123,229,164,34,153,143,171,103,72,181],
+    segMax:   [95,143,73,198,147,918,720,159,366,178,297,600,269,223],
+    segMedia: [85,111,52,174,127,378,507,86,259,167,199,285,159,195],
+    segNomi: ["Canne d'organo → Ipercoop","Ipercoop → Mezzo","Mezzo → Bagnolo","Bagnolo → Vaiano","Vaiano → Dovera","Dovera → Spino","Spino → Zelo","Zelo → TEEM","TEEM → Silos","Silos → Pantigliate","Pantigliate → Peschiera","Peschiera → via Gela","via Gela → via Moro","via Moro → ATM"]
+  },
+  sera: {
+    labels: ["16:30","16:40","16:50","17:00","17:10","17:20","17:30","17:40","17:50","18:00","18:10","18:20","18:30","18:40","18:50","19:00","19:10","19:20"],
+    giorni: {
+      "14":[2248,2410,2586,2586,2507,2537,2560,2484,2562,2515,2447,2352,2293,2256,2226,2046,2007,1990],
+      "15":[2176,2387,2563,2664,2704,2817,2919,2796,2966,2781,2750,2566,2513,2445,2205,2125,2014,2110],
+      "16":[2527,2587,2525,2590,2733,2999,2988,2803,2864,2815,2837,2647,2524,2331,2210,2153,1962,1871],
+      "17":[3122,2835,2799,2975,2892,2956,2992,3027,2963,3052,3014,2817,2659,2554,2397,2209,2176,2193],
+      "18":[2531,2554,2759,2949,2901,2819,2689,2540,2403,2315,2081,1985,1907,1875,1844,1814,1830,1833]
+    },
+    base: 1739,
+    segBase:  [160,138,114,124,120,126,53,95,101,242,125,139,108,94],
+    segMax:   [555,202,129,267,224,835,187,190,162,270,140,156,291,134],
+    segMedia: [357,153,119,141,149,430,138,118,126,253,130,145,137,107],
+    segNomi: ["Parcheggio San Donato → Bugliano","Bugliano → Zeloforamagno","Zeloforamagno → Pantigliate","Pantigliate → Caleppio","Caleppio → Silos","Silos → Rondò TEEM Paullo","Rondò TEEM Paullo → Semaforo Zelo BP","Semaforo Zelo BP → Confluenza Quartieri","Confluenza Quartieri → Ingresso Spino","Ingresso Spino → Uscita Dovera","Uscita Dovera → Uscita Vaiano","Uscita Vaiano → Uscita Bagnolo","Uscita Bagnolo → Mezzo Via Milano","Mezzo Via Milano → Rondò Coop"]
+  }
+};
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const min = s => Math.round(s / 6) / 10;           // secondi → minuti, 1 decimale
+const fmt = v => String(v).replace(".", ",") + " min";
+let charts = [];
+
+function totale(id, d){
+  const ds = GIORNI.map(([k, nome, v], i) => ({
+    label: nome, data: d.giorni[k].map(min),
+    borderColor: css(v), backgroundColor: css(v),
+    borderWidth: i === 4 ? 3.5 : 2, pointRadius: i === 4 ? 3 : 0, tension: .25
+  }));
+  ds.push({ label: "Strada libera (8 dicembre)", data: d.labels.map(() => min(d.base)), borderColor: css("--base"), borderWidth: 2, borderDash: [6,5], pointRadius: 0 });
+  return new Chart(document.getElementById(id), {
+    type: "line",
+    data: { labels: d.labels, datasets: ds },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: css("--text"), font: { family: "IBM Plex Sans" } } },
+        tooltip: { callbacks: { label: c => c.dataset.label + ": " + fmt(c.parsed.y) } }
+      },
+      scales: {
+        x: { ticks: { color: css("--muted") }, grid: { color: css("--line") } },
+        y: { beginAtZero: false, suggestedMin: 25, title: { display: true, text: "minuti", color: css("--muted") },
+             ticks: { color: css("--muted") }, grid: { color: css("--line") } }
+      }
+    }
+  });
+}
+
+function tratte(id, d){
+  const labels = d.segBase.map((_, i) => (i+1) + " · " + d.segNomi[i]);
+  return new Chart(document.getElementById(id), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        { label: "Strada libera", data: d.segBase.map(min), backgroundColor: css("--base") },
+        { label: "Media della settimana", data: d.segMedia.map(min), backgroundColor: css("--oggi") },
+        { label: "Massimo della settimana", data: d.segMax.map(min), backgroundColor: css("--massimo"), borderColor: css("--oggi"), borderWidth: 1 }
+      ]
+    },
+    options: {
+      indexAxis: "y",
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: css("--text"), font: { family: "IBM Plex Sans" } } },
+        tooltip: { callbacks: { label: c => c.dataset.label + ": " + fmt(c.parsed.x) } }
+      },
+      scales: {
+        x: { title: { display: true, text: "minuti", color: css("--muted") }, ticks: { color: css("--muted") }, grid: { color: css("--line") } },
+        y: { ticks: { color: css("--text"), font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function draw(){
+  charts.forEach(c => c.destroy());
+  Chart.defaults.font.family = "IBM Plex Sans";
+  charts = [
+    totale("c-mattina", D.mattina), totale("c-sera", D.sera),
+    tratte("t-mattina", D.mattina), tratte("t-sera", D.sera)
+  ];
+}
+draw();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+</script>
+</body>
+</html>
