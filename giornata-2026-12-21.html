@@ -1,0 +1,160 @@
+<!-- Creato il: 2026-12-21 19:31 -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giornata del 21 dicembre 2026 – Paullese Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f6f7f9; --panel:#ffffff; --text:#1b2430; --muted:#5d6877; --line:#dde2e9;
+  --oggi:#c2410c; --rif:#2563eb; --base:#6b7280; --massimo:#9a3412; --lun:#15803d;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141a; --panel:#181e27; --text:#e7ebf1; --muted:#9aa5b4; --line:#2a3340;
+    --oggi:#fb923c; --rif:#60a5fa; --base:#9ca3af; --massimo:#fdba74; --lun:#4ade80;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 56px}
+a{color:var(--rif)}
+h1{font-size:1.7rem;font-weight:600;margin:6px 0 4px}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:26px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kpi b{display:block;font-size:1.5rem;font-weight:600}
+.kpi span{color:var(--muted);font-size:.9rem}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px;margin-bottom:20px}
+section p{color:var(--muted);font-size:.92rem;margin:0 0 12px;max-width:75ch}
+.chart{position:relative;height:340px}
+.chart.tall{height:560px}
+footer{color:var(--muted);font-size:.88rem;margin-top:30px}
+@media (max-width:600px){ .chart{height:300px} .chart.tall{height:600px} }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Tutti i grafici</a></p>
+  <h1>Lunedì 21 dicembre 2026</h1>
+  <p class="sub">Tempo di percorrenza dell'intero tratto, rilevato ogni 10–15 minuti, confrontato con il tempo a strada libera (8 dicembre) con la media dei giorni feriali di dicembre e con quella dei lunedì. Sono stime di traffico, non conteggi di veicoli.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>58,0 min</b><span>Picco mattina alle 07:15 (Crema → San Donato). A strada libera: 29,1 min.</span></div>
+    <div class="kpi"><b>45,0 min</b><span>Picco sera alle 17:20 (San Donato → Crema). A strada libera: 29,0 min.</span></div>
+    <div class="kpi"><b>14,0 min</b><span>Massimo mattina sulla tratta Dovera → Spino, contro 3,8 a strada libera. La sera la più lenta è Silos → Rondò TEEM, con 9,5 min contro 2,1.</span></div>
+  </div>
+
+  <section>
+    <h2>Mattina, Crema → San Donato</h2>
+    <p>Tempo totale delle 14 tratte, dalle 06:30 alle 09:30. Alle 06:30 il tempo supera già del 59% quello a strada libera e alle 09:30 ancora del 25%: la congestione potrebbe iniziare e finire fuori dalla finestra di rilevazione. Il confronto del lunedì usa solo il 14 dicembre.</p>
+    <div class="chart"><canvas id="c-mattina"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Sera, San Donato → Crema</h2>
+    <p>Tempo totale delle 14 tratte, dalle 16:30 alle 19:20. Alle 16:30 il tempo supera del 33% quello a strada libera; alle 19:20 è quasi tornato normale (+2%). La media dei lunedì (23/11, 30/11, 14/12) si ferma alle 18:50, perché dopo c’è un solo lunedì disponibile.</p>
+    <div class="chart"><canvas id="c-sera"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Tratta per tratta, mattina</h2>
+    <p>Tempo di oggi per ciascuna tratta: massimo e media della fascia, contro il tempo a strada libera.</p>
+    <div class="chart tall"><canvas id="t-mattina"></canvas></div>
+  </section>
+
+  <section>
+    <h2>Tratta per tratta, sera</h2>
+    <p>Tempo di oggi per ciascuna tratta: massimo e media della fascia, contro il tempo a strada libera.</p>
+    <div class="chart tall"><canvas id="t-sera"></canvas></div>
+  </section>
+
+  <footer>
+    Media feriali: 1, 2, 3, 4, 9, 10, 11, 14, 15, 16, 17 e 18 dicembre per la sera; 2, 3, 4, 10, 11, 14, 15, 16, 17 e 18 dicembre per la mattina. Il 7 e l’8 dicembre sono esclusi. Il 21 dicembre è a ridosso delle festività e può non essere un lunedì tipico.<br>
+    Progetto Paullese Monitor
+  </footer>
+</main>
+
+<script>
+const D = {"mattina": {"labels": ["06:30", "06:45", "07:00", "07:15", "07:30", "07:45", "08:00", "08:15", "08:30", "08:45", "09:00", "09:15", "09:30"], "oggi": [2770, 2958, 3260, 3481, 3081, 2924, 2674, 2649, 2591, 2390, 2215, 2298, 2177], "rif": [2900, 3207, 3228, 3417, 3296, 3144, 2850, 2736, 2643, 2563, 2376, 2306, 2237], "lun": [2956, 3657, 3395, 3827, 3384, 3139, 2835, 2652, 2597, 2462, 2213, 2187, 2095], "segBase": [76, 89, 41, 165, 123, 229, 164, 34, 153, 143, 171, 103, 72, 181], "segMax": [91, 125, 59, 293, 130, 837, 572, 82, 314, 169, 262, 538, 215, 212], "segMedia": [85, 109, 51, 180, 124, 497, 450, 65, 244, 163, 194, 240, 131, 194], "segNomi": ["Canne d'organo → Ipercoop", "Ipercoop → Mezzo", "Mezzo → Bagnolo", "Bagnolo → Vaiano", "Vaiano → Dovera", "Dovera → Spino", "Spino → Zelo", "Zelo → TEEM", "TEEM → Silos", "Silos → Pantigliate", "Pantigliate → Peschiera", "Peschiera → via Gela", "via Gela → via Moro", "via Moro → ATM"], "base": 1744}, "sera": {"labels": ["16:30", "16:40", "16:50", "17:00", "17:10", "17:20", "17:30", "17:40", "17:50", "18:00", "18:10", "18:20", "18:30", "18:40", "18:50", "19:00", "19:10", "19:20"], "oggi": [2321, 2395, 2495, 2621, 2692, 2702, 2600, 2563, 2557, 2418, 2277, 2076, 2121, 1928, 1979, 1906, 1851, 1766], "rif": [2472, 2555, 2677, 2798, 2843, 2941, 2914, 2824, 2838, 2769, 2709, 2551, 2448, 2322, 2198, 2121, 2072, 2028], "lun": [2249, 2345, 2499, 2550, 2532, 2642, 2647, 2579, 2527, 2455, 2378, 2285, 2239, 2180, 2115, null, null, null], "segBase": [160, 138, 114, 124, 120, 126, 53, 95, 101, 242, 125, 139, 108, 94], "segMax": [264, 170, 121, 282, 358, 569, 153, 121, 152, 256, 132, 153, 228, 140], "segMedia": [213, 149, 118, 155, 176, 360, 126, 108, 121, 248, 128, 145, 139, 109], "segNomi": ["Parcheggio San Donato → Bugliano", "Bugliano → Zeloforamagno", "Zeloforamagno → Pantigliate", "Pantigliate → Caleppio", "Caleppio → Silos", "Silos → Rondò TEEM Paullo", "Rondò TEEM Paullo → Semaforo Zelo BP", "Semaforo Zelo BP → Confluenza Quartieri", "Confluenza Quartieri → Ingresso Spino", "Ingresso Spino → Uscita Dovera", "Uscita Dovera → Uscita Vaiano", "Uscita Vaiano → Uscita Bagnolo", "Uscita Bagnolo → Mezzo Via Milano", "Mezzo Via Milano → Rondò Coop"], "base": 1739}};
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const min = s => Math.round(s / 6) / 10;           // secondi → minuti, 1 decimale
+const fmt = v => String(v).replace(".", ",") + " min";
+let charts = [];
+
+function totale(id, d){
+  return new Chart(document.getElementById(id), {
+    type: "line",
+    data: {
+      labels: d.labels,
+      datasets: [
+        { label: "21 dicembre", data: d.oggi.map(min), borderColor: css("--oggi"), backgroundColor: css("--oggi"), borderWidth: 3, pointRadius: 3, tension: .25 },
+        { label: "Media feriali di dicembre", data: d.rif.map(min), borderColor: css("--rif"), backgroundColor: css("--rif"), borderWidth: 2, pointRadius: 0, tension: .25 },
+        { label: id === "c-sera" ? "Media lunedì" : "Lunedì 14 dicembre", data: d.lun.map(v => v === null ? null : min(v)), borderColor: css("--lun"), backgroundColor: css("--lun"), borderWidth: 2, pointRadius: 0, tension: .25 },
+        { label: "Strada libera (8 dicembre)", data: d.labels.map(() => min(d.base)), borderColor: css("--base"), borderWidth: 2, borderDash: [6,5], pointRadius: 0 }
+      ]
+    },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { labels: { color: css("--text"), font: { family: "IBM Plex Sans" } } },
+        tooltip: { callbacks: { label: c => c.dataset.label + ": " + fmt(c.parsed.y) } }
+      },
+      scales: {
+        x: { ticks: { color: css("--muted") }, grid: { color: css("--line") } },
+        y: { beginAtZero: false, suggestedMin: 25, title: { display: true, text: "minuti", color: css("--muted") },
+             ticks: { color: css("--muted") }, grid: { color: css("--line") } }
+      }
+    }
+  });
+}
+
+function tratte(id, d){
+  const labels = d.segBase.map((_, i) => d.segNomi ? (i+1) + " · " + d.segNomi[i] : "Tratta " + (i+1));
+  return new Chart(document.getElementById(id), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        { label: "Strada libera", data: d.segBase.map(min), backgroundColor: css("--base") },
+        { label: "Media di oggi", data: d.segMedia.map(min), backgroundColor: css("--oggi") },
+        { label: "Massimo di oggi", data: d.segMax.map(min), backgroundColor: css("--massimo"), borderColor: css("--oggi"), borderWidth: 1 }
+      ]
+    },
+    options: {
+      indexAxis: "y",
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { labels: { color: css("--text"), font: { family: "IBM Plex Sans" } } },
+        tooltip: { callbacks: { label: c => c.dataset.label + ": " + fmt(c.parsed.x) } }
+      },
+      scales: {
+        x: { title: { display: true, text: "minuti", color: css("--muted") }, ticks: { color: css("--muted") }, grid: { color: css("--line") } },
+        y: { ticks: { color: css("--text"), font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+function draw(){
+  charts.forEach(c => c.destroy());
+  Chart.defaults.font.family = "IBM Plex Sans";
+  charts = [
+    totale("c-mattina", D.mattina), totale("c-sera", D.sera),
+    tratte("t-mattina", D.mattina), tratte("t-sera", D.sera)
+  ];
+}
+draw();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+</script>
+</body>
+</html>
